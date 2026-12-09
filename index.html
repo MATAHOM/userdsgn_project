@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGILA APPLIANCES — Modern Minimalist Home Living</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* DESIGN TOKENS & EMERALD MINIMALIST THEME                              */
+    /* ===================================================================== */
+    :root {
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-hover: #047857;
+      --emerald-mint: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --slate-bg: #F8FAFC;
+      --slate-text: #0F172A;
+      --slate-muted: #64748B;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+      --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+      --shadow-card: 0 18px 36px -12px rgba(6, 78, 59, 0.11), 0 6px 14px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-bg);
+      color: var(--slate-text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===================================================================== */
+    /* TOP ANNOUNCEMENT & STICKY HEADER                                      */
+    /* ===================================================================== */
+    .announcement {
+      background: var(--emerald-deep);
+      color: var(--emerald-mint);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .announcement strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* Custom Geometric Emerald Eagle Logo */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.18);
+      transition: background 0.25s ease;
+    }
+
+    .brand:hover .brand-badge {
+      background: var(--emerald-primary);
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      display: block;
+      line-height: 1.05;
+      color: var(--slate-text);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--emerald-primary);
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    /* Desktop Navigation */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link-btn:hover {
+      color: var(--slate-text);
+      background: #F1F5F9;
+    }
+
+    .nav-link-btn.active {
+      color: var(--emerald-deep);
+      background: var(--emerald-mint);
+      font-weight: 600;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .desktop-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .desktop-search svg {
+      position: absolute;
+      left: 14px;
+      color: #94A3B8;
+      pointer-events: none;
+    }
+
+    .search-input {
+      height: 42px;
+      padding: 0 16px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      font-size: 14px;
+      width: 215px;
+      color: var(--slate-text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      background: var(--white);
+      border-color: var(--emerald-primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .icon-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-text);
+      cursor: pointer;
+    }
+
+    .profile-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 6px 14px 6px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .profile-pill-btn:hover {
+      border-color: var(--emerald-primary);
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+    }
+
+    .avatar-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+      border: 1px solid var(--emerald-border);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--emerald-deep);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--emerald-primary);
+    }
+
+    .cart-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cart-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Collapsible Mobile Search Bar */
+    .mobile-search-bar {
+      display: none;
+      padding: 10px 20px 14px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-search-bar.open {
+      display: block;
+    }
+
+    .mobile-search-bar form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mobile-search-bar input {
+      flex: 1;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      color: var(--slate-text);
+      outline: none;
+    }
+
+    .mobile-search-bar input:focus {
+      border-color: var(--emerald-primary);
+      background: var(--white);
+    }
+
+    /* ===================================================================== */
+    /* BUTTONS & BADGES                                                      */
+    /* ===================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--emerald-primary);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-deep {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--emerald-deep);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-deep:hover {
+      background: var(--emerald-primary);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-text);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald-primary);
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+    }
+
+    /* ===================================================================== */
+    /* HERO SECTION                                                          */
+    /* ===================================================================== */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+      border: 1px solid #D1FAE5;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-primary);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.8vw, 52px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--slate-text);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--emerald-primary);
+    }
+
+    .hero p {
+      color: var(--slate-muted);
+      font-size: 16px;
+      max-width: 530px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 440px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--slate-text);
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--slate-muted);
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #D1FAE5;
+      background: var(--emerald-mint);
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-caption-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-primary);
+    }
+
+    .hero-caption-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--slate-text);
+    }
+
+    .hero-chip {
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ===================================================================== */
+    /* CATALOG SECTION, SWIPEABLE FILTER PILLS & PRODUCT GRID                */
+    /* ===================================================================== */
+    .catalog {
+      padding: 48px 0 76px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emerald-primary);
+      display: block;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-text);
+      margin-top: 2px;
+    }
+
+    .results-count {
+      font-size: 13.5px;
+      color: var(--slate-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--slate-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--emerald-primary);
+      color: var(--slate-text);
+    }
+
+    .pill.active {
+      background: var(--emerald-deep);
+      color: var(--white);
+      border-color: var(--emerald-deep);
+    }
+
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sort-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sort-select {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--slate-text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      border-color: var(--emerald-primary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--emerald-border);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: #F1F5F9;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--emerald-deep);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-cat {
+      color: var(--emerald-primary);
+      letter-spacing: 0.06em;
+    }
+
+    .card-rating {
+      color: #64748B;
+      background: #F8FAFC;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .card-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--slate-text);
+      margin: 7px 0 6px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--slate-muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-old {
+      display: block;
+      font-size: 12px;
+      color: #94A3B8;
+      text-decoration: line-through;
+    }
+
+    .price-now {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--slate-text);
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    /* ===================================================================== */
+    /* USER PROFILE SECTION (VIEW / DRAWER SWITCHER)                         */
+    /* ===================================================================== */
+    .profile-section {
+      padding: 52px 0 84px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+      border: 2px solid var(--emerald-border);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta-list {
+      border-top: 1px solid #F1F5F9;
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--slate-muted);
+    }
+
+    .profile-meta-list strong {
+      color: var(--slate-text);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-text);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 15px;
+      color: var(--slate-text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--emerald-primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .status-banner {
+      background: var(--emerald-mint);
+      color: var(--emerald-deep);
+      border: 1px solid var(--emerald-border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    /* ===================================================================== */
+    /* SLIDE-OVER / MOBILE BOTTOM-SHEET CART DRAWER                          */
+    /* ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .drawer-promo {
+      padding: 12px 22px;
+      background: var(--emerald-mint);
+      border-bottom: 1px solid #D1FAE5;
+      color: var(--emerald-deep);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #D1FAE5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald-primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .cart-item img {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #F1F5F9;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-text);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--emerald-primary);
+      color: var(--emerald-primary);
+    }
+
+    .drawer-foot {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--slate-bg);
+    }
+
+    .checkout-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--slate-text);
+      outline: none;
+    }
+
+    .checkout-input:focus {
+      border-color: var(--emerald-primary);
+    }
+
+    /* ===================================================================== */
+    /* FOOTER & MOBILE BOTTOM NAVIGATION BAR                                 */
+    /* ===================================================================== */
+    .footer {
+      background: var(--emerald-deep);
+      color: #D1FAE5;
+      padding: 48px 0;
+      font-size: 14px;
+    }
+
+    .footer .brand-title {
+      color: var(--white);
+    }
+
+    .footer .brand-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: var(--slate-text);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===================================================================== */
+    /* RESPONSIVE BREAKPOINTS (TABLET & MOBILE)                              */
+    /* ===================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .toast {
+        bottom: 82px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .announcement {
+        font-size: 11px;
+        padding: 7px 12px;
+      }
+
+      .header-inner {
+        height: 66px;
+      }
+
+      .desktop-search,
+      .profile-pill-btn {
+        display: none;
+      }
+
+      .icon-btn {
+        display: inline-flex;
+      }
+
+      .cart-label {
+        display: none;
+      }
+
+      .cart-btn {
+        padding: 8px 12px;
+      }
+
+      .hero {
+        padding: 34px 0;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline {
+        flex: 1;
+      }
+
+      .hero-card-caption {
+        position: static;
+        border-radius: 0;
+        border: none;
+        border-top: 1px solid #D1FAE5;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .sort-wrap {
+        justify-content: space-between;
+      }
+
+      .sort-select {
+        flex: 1;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      /* Mobile Bottom Sheet Cart */
+      .drawer-backdrop {
+        align-items: flex-end;
+      }
+
+      .drawer {
+        max-width: 100%;
+        height: 90vh;
+        border-radius: 24px 24px 0 0;
+      }
+
+      /* Fixed 5-Tab Mobile Bottom App Navigation Bar */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        height: 66px;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .bottom-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border: none;
+        background: transparent;
+        color: var(--slate-muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .bottom-tab.active,
+      .bottom-tab:hover {
+        color: var(--emerald-primary);
+      }
+
+      .bottom-tab svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .tab-pill-count {
+        position: absolute;
+        top: 5px;
+        right: calc(50% - 19px);
+        background: var(--emerald-primary);
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 999px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement">
+    Complimentary White-Glove Delivery &amp; Setup on orders over <strong>₱15,000</strong> &bull; 5-Year Inverter Warranty
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <!-- Custom Geometric Agila (Eagle) Emblem + Wordmark -->
+      <a href="#top" onclick="switchView('catalog'); selectCategory('All');" class="brand" aria-label="AGILA APPLIANCES Home">
+        <div class="brand-badge">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 10L16 5L28 10L22 15L16 12L10 15L4 10Z" fill="#34D399" />
+            <path d="M7 15.5L16 12L25 15.5L19.5 20.5L16 18.5L12.5 20.5L7 15.5Z" fill="#FFFFFF" />
+            <path d="M13 21L16 19L19 21L16 28L13 21Z" fill="#A7F3D0" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">AGILA</span>
+          <span class="brand-sub">APPLIANCES</span>
+        </div>
+      </a>
+
+      <!-- Desktop Category Navigation -->
+      <nav class="nav-links" aria-label="Primary Categories">
+        <button type="button" class="nav-link-btn active" data-nav="All" onclick="switchView('catalog'); selectCategory('All');">All</button>
+        <button type="button" class="nav-link-btn" data-nav="Kitchen" onclick="switchView('catalog'); selectCategory('Kitchen');">Kitchen</button>
+        <button type="button" class="nav-link-btn" data-nav="Laundry" onclick="switchView('catalog'); selectCategory('Laundry');">Laundry</button>
+        <button type="button" class="nav-link-btn" data-nav="Air & Climate" onclick="switchView('catalog'); selectCategory('Air & Climate');">Air &amp; Climate</button>
+        <button type="button" class="nav-link-btn" data-nav="Smart Living" onclick="switchView('catalog'); selectCategory('Smart Living');">Smart Living</button>
+      </nav>
+
+      <!-- Header Search, Profile & Cart -->
+      <div class="header-actions">
+        <div class="desktop-search">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            id="desktopSearchInput"
+            type="search"
+            placeholder="Search appliances..."
+            aria-label="Search appliances"
+            class="search-input"
+            oninput="handleSearch(this.value)"
+          />
+        </div>
+
+        <!-- Mobile Search Toggle -->
+        <button type="button" class="icon-btn" aria-label="Toggle Search" onclick="toggleMobileSearch()">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+          </svg>
+        </button>
+
+        <!-- Desktop Profile Pill -->
+        <button type="button" class="profile-pill-btn" onclick="switchView('profile')">
+          <span id="headerAvatarInitial" class="avatar-mini">C</span>
+          <span id="headerProfileName">Profile</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button type="button" class="cart-btn" onclick="toggleCart(true)" aria-label="Open Cart">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span id="cart-count" class="cart-badge tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Search Bar -->
+    <div id="mobile-search-bar" class="mobile-search-bar">
+      <form onsubmit="event.preventDefault(); scrollToCatalog();">
+        <input
+          id="mobile-search-input"
+          type="search"
+          placeholder="Search refrigerators, washers, AC..."
+          aria-label="Mobile search appliances"
+          oninput="handleSearch(this.value)"
+        />
+        <button type="submit" class="btn-primary" style="padding: 0 18px;">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================== -->
+    <!-- STOREFRONT VIEW (HERO + CATEGORY PILLS + SORT + PRODUCT GRID)      -->
+    <!-- =================================================================== -->
+    <div id="catalogView">
+      <!-- Minimalist Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-tag">
+              <span class="hero-dot"></span>
+              2026 ARCHITECTURAL SERIES
+            </span>
+            <h1>Quiet power for the <span>modern home.</span></h1>
+            <p>
+              Thoughtfully proportioned home appliances engineered with emerald-grade inverter efficiency, whisper acoustics, and clean minimalist finishes.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary">Explore Collection</a>
+              <button type="button" class="btn-outline" onclick="selectCategory('Air & Climate'); scrollToCatalog();">
+                Inverter Cooling
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-num tabular-nums">A+++</div>
+                <div class="hero-stat-label">Inverter Savings</div>
+              </div>
+              <div>
+                <div class="hero-stat-num tabular-nums">19 dB</div>
+                <div class="hero-stat-label">Whisper Mode</div>
+              </div>
+              <div>
+                <div class="hero-stat-num tabular-nums">5 Yrs</div>
+                <div class="hero-stat-label">Motor Warranty</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <img
+              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+              alt="Agila Minimalist Kitchen Suite"
+              onerror="this.style.display='none';"
+            />
+            <div class="hero-card-caption">
+              <div>
+                <div class="hero-caption-kicker">Featured Suite</div>
+                <div class="hero-caption-title">Agila FrostVault &amp; Kitchen Line</div>
+              </div>
+              <span class="hero-chip">Save up to 15%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Toolbar & Grid -->
+      <section id="catalog" class="container catalog">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Curated Essentials</span>
+            <h2 class="section-title">Signature Appliances</h2>
+          </div>
+          <p id="resultsCounter" class="results-count">Showing 6 appliances</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="pills" role="tablist" aria-label="Filter by category">
+            <button type="button" class="pill active" data-pill="All" onclick="selectCategory('All')">All</button>
+            <button type="button" class="pill" data-pill="Kitchen" onclick="selectCategory('Kitchen')">Kitchen</button>
+            <button type="button" class="pill" data-pill="Laundry" onclick="selectCategory('Laundry')">Laundry</button>
+            <button type="button" class="pill" data-pill="Air & Climate" onclick="selectCategory('Air & Climate')">Air &amp; Climate</button>
+            <button type="button" class="pill" data-pill="Smart Living" onclick="selectCategory('Smart Living')">Smart Living</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sort-label">Sort</label>
+            <select id="sortSelect" class="sort-select" onchange="handleSort(this.value)">
+              <option value="featured">Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- USER PROFILE VIEW (PERSISTED IN LOCALSTORAGE + PREFILLS CHECKOUT)  -->
+    <!-- =================================================================== -->
+    <section id="profileView" class="container profile-section" style="display: none;">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Member Account</span>
+          <h2 class="section-title">My Agila Profile</h2>
+        </div>
+        <button type="button" class="btn-outline" onclick="switchView('catalog')">
+          &larr; Back to Storefront
+        </button>
+      </div>
+
+      <div id="profileStatusBanner" class="status-banner">
+        Profile saved! Your delivery details will automatically prefill checkout.
+      </div>
+
+      <div class="profile-grid">
+        <!-- Left Profile Summary Card -->
+        <aside class="panel">
+          <div class="profile-identity">
+            <div id="profileAvatarLarge" class="avatar-circle">C</div>
+            <div>
+              <h3 id="summaryName" style="font-size: 19px; font-weight: 800;">Camille Santos</h3>
+              <p id="summaryEmail" style="font-size: 13.5px; color: var(--slate-muted);">camille.santos@example.ph</p>
+            </div>
+          </div>
+
+          <div class="profile-meta-list">
+            <div><strong>Mobile:</strong> <span id="summaryPhone">+63 917 555 0148</span></div>
+            <div><strong>City:</strong> <span id="summaryCity">Biñan, Laguna</span></div>
+            <div><strong>Address:</strong> <span id="summaryAddress">Block 8 Lot 14, Pavilion Greenhills, Biñan</span></div>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #F1F5F9;">
+            <button type="button" class="btn-outline" style="width: 100%;" onclick="resetDemoProfile()">
+              Reset to Default Profile
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Editable Profile Form -->
+        <div class="panel">
+          <h3 style="font-size: 19px; font-weight: 800; margin-bottom: 4px;">Account &amp; Delivery Preferences</h3>
+          <p style="font-size: 13.5px; color: var(--slate-muted); margin-bottom: 20px;">
+            Saved locally in your browser and used to prefill your express appliance checkout.
+          </p>
+
+          <form id="profileForm" onsubmit="saveProfile(event)">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="profName" class="field-label">Full Name</label>
+                <input type="text" id="profName" class="field-input" required />
+              </div>
+
+              <div class="field-group">
+                <label for="profEmail" class="field-label">Email Address</label>
+                <input type="email" id="profEmail" class="field-input" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="profPhone" class="field-label">Mobile Number</label>
+                <input type="tel" id="profPhone" class="field-input" placeholder="+63 917 000 0000" required />
+              </div>
+
+              <div class="field-group">
+                <label for="profCity" class="field-label">City / Province</label>
+                <input type="text" id="profCity" class="field-input" placeholder="Biñan, Laguna" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="profAddress" class="field-label">Default Delivery Address</label>
+              <input type="text" id="profAddress" class="field-input" placeholder="Street, Subdivision / Barangay" required />
+            </div>
+
+            <button type="submit" class="btn-primary">Save Profile Changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Dark Emerald Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" onclick="switchView('catalog');" class="brand">
+          <div class="brand-badge">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 10L16 5L28 10L22 15L16 12L10 15L4 10Z" fill="#34D399" />
+              <path d="M7 15.5L16 12L25 15.5L19.5 20.5L16 18.5L12.5 20.5L7 15.5Z" fill="#FFFFFF" />
+              <path d="M13 21L16 19L19 21L16 28L13 21Z" fill="#A7F3D0" />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">AGILA</span>
+            <span class="brand-sub">APPLIANCES</span>
+          </div>
+        </a>
+        <p style="margin-top: 12px; max-width: 380px; color: #A7F3D0;">
+          Precision-engineered home appliances crafted for modern living with inverter efficiency and minimalist restraint.
+        </p>
+      </div>
+
+      <div>
+        <strong style="color: #FFFFFF; display: block; margin-bottom: 8px;">Customer Assurance</strong>
+        <p>5-Year Inverter Motor &amp; Compressor Warranty</p>
+        <p>Complimentary White-Glove Setup (₱15,000+)</p>
+        <p>Serving Biñan, Laguna &amp; Metro Manila</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed 5-Tab Mobile Bottom App Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
+    <button type="button" id="tabHome" class="bottom-tab active" onclick="switchView('catalog'); selectCategory('All'); window.scrollTo({ top: 0, behavior: 'smooth' });">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+      </svg>
+      <span>Home</span>
+    </button>
+
+    <button type="button" id="tabCatalog" class="bottom-tab" onclick="switchView('catalog'); scrollToCatalog();">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+      </svg>
+      <span>Catalog</span>
+    </button>
+
+    <button type="button" class="bottom-tab" onclick="switchView('catalog'); toggleMobileSearch(true);">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+      </svg>
+      <span>Search</span>
+    </button>
+
+    <button type="button" id="tabProfile" class="bottom-tab" onclick="switchView('profile');">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" /><circle cx="12" cy="7" r="4" />
+      </svg>
+      <span>Profile</span>
+    </button>
+
+    <button type="button" class="bottom-tab" onclick="toggleCart(true);">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 01-8 0" />
+      </svg>
+      <span id="bottom-cart-count" class="tab-pill-count tabular-nums">0</span>
+      <span>Cart</span>
+    </button>
+  </nav>
+
+  <!-- Slide-Over / Mobile Bottom-Sheet Cart Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop" onclick="if (event.target === this) toggleCart(false)">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="drawer-head">
+        <div>
+          <h3 style="font-size: 18px; font-weight: 800;">Your Cart</h3>
+          <p id="drawerItemCount" style="font-size: 12px; color: var(--slate-muted);">0 items</p>
+        </div>
+        <button type="button" class="drawer-close" aria-label="Close Cart" onclick="toggleCart(false)">✕</button>
+      </div>
+
+      <div class="drawer-promo">
+        <div id="delivery-banner">Add ₱15,000.00 more for Free White-Glove Delivery.</div>
+        <div class="progress-track">
+          <div id="deliveryProgressBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="cart-items-box" class="drawer-items"></div>
+
+      <div id="cart-footer" class="drawer-foot" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <span style="color: var(--slate-muted); font-size: 14px;">Subtotal</span>
+          <strong id="cart-subtotal" class="font-display tabular-nums" style="font-size: 21px; font-weight: 800;">₱0.00</strong>
+        </div>
+
+        <form onsubmit="submitCheckout(event)">
+          <input type="text" id="cust-name" class="checkout-input" placeholder="Full Name" required />
+          <input type="email" id="cust-email" class="checkout-input" placeholder="Email Address" required />
+          <input type="text" id="cust-address" class="checkout-input" placeholder="Delivery Address" required />
+          <button type="submit" class="btn-deep" style="width: 100%;">Complete Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===================================================================== */
+    /* CATALOG DATA & PERSISTENT STATE                                       */
+    /* ===================================================================== */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Agila AeroPure Pro HEPA-14 Air Purifier",
+        sku: "AGL-AC-101",
+        category: "Air & Climate",
+        price: 14990,
+        original_price: 17500,
+        badge: "Best Seller",
+        energy_rating: "24W Ultra-Low",
+        description: "Whisper-quiet 19dB nocturnal filtration engineered for 65 sqm living spaces with real-time laser PM2.5 sensing.",
+        image_url: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 2,
+        name: "Agila FrostVault 480L French Door Inverter",
+        sku: "AGL-KT-204",
+        category: "Kitchen",
+        price: 48990,
+        original_price: 54000,
+        badge: "5-Star Inverter",
+        energy_rating: "A+++ Inverter",
+        description: "Matte brushed slate finish with Twin-Zone humidity crispers, rapid ice matrix, and zero-clearance hinges.",
+        image_url: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 3,
+        name: "Agila HydroSpin 10.5kg Front-Load Washer Dryer",
+        sku: "AGL-LD-302",
+        category: "Laundry",
+        price: 34500,
+        original_price: null,
+        badge: "Steam Care",
+        energy_rating: "Direct Drive",
+        description: "Brushless direct-drive motor with 99.9% allergen steam sanitization and 59-minute full wash-and-dry cycle.",
+        image_url: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 4,
+        name: "Agila BaristaCrema Dual-Thermoblock Espresso",
+        sku: "AGL-KT-118",
+        category: "Kitchen",
+        price: 22490,
+        original_price: 25900,
+        badge: "New Release",
+        energy_rating: "15-Bar PID",
+        description: "15-bar Italian pump, integrated conical burr grinder with 30 micro-settings, and velvety microfoam steam wand.",
+        image_url: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 5,
+        name: "Agila Breezeless 1.5HP Split Inverter AC",
+        sku: "AGL-AC-410",
+        category: "Air & Climate",
+        price: 29990,
+        original_price: 33500,
+        badge: "Eco Saver",
+        energy_rating: "CSPF 5.45",
+        description: "Micro-perforated louvers diffuse chilled air gently without harsh drafts, cutting standby power by up to 65%.",
+        image_url: "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 6,
+        name: "Agila Glide LiDAR Robot Vacuum & Auto-Mop",
+        sku: "AGL-SM-505",
+        category: "Smart Living",
+        price: 19800,
+        original_price: 23000,
+        badge: "Smart Home",
+        energy_rating: "6000Pa Suction",
+        description: "360° solid-state LiDAR navigation with dual rotary scrubbers, ultrasonic carpet lift, and 60-day auto-empty dock.",
+        image_url: "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    const DEFAULT_PROFILE = {
+      name: "Camille Santos",
+      email: "camille.santos@example.ph",
+      phone: "+63 917 555 0148",
+      city: "Biñan, Laguna",
+      address: "Block 8 Lot 14, Pavilion Greenhills, Biñan, Laguna"
+    };
+
+    const FREE_DELIVERY_THRESHOLD = 15000;
+
+    let state = {
+      view: "catalog",
+      category: "All",
+      search: "",
+      sort: "featured",
+      cart: [],
+      profile: loadProfile()
+    };
+
+    function loadProfile() {
+      try {
+        const saved = localStorage.getItem("agila_profile_v1");
+        return saved ? { ...DEFAULT_PROFILE, ...JSON.parse(saved) } : { ...DEFAULT_PROFILE };
+      } catch (e) {
+        return { ...DEFAULT_PROFILE };
+      }
+    }
+
+    function persistProfile() {
+      try {
+        localStorage.setItem("agila_profile_v1", JSON.stringify(state.profile));
+      } catch (e) {
+        // Ignore storage quota errors in restricted contexts
+      }
+    }
+
+    function peso(amount) {
+      return "₱" + Number(amount).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    /* ===================================================================== */
+    /* VIEW SWITCHING (CATALOG <-> PROFILE)                                  */
+    /* ===================================================================== */
+    function switchView(viewName) {
+      state.view = viewName;
+      const catalogView = document.getElementById("catalogView");
+      const profileView = document.getElementById("profileView");
+      const tabHome = document.getElementById("tabHome");
+      const tabProfile = document.getElementById("tabProfile");
+
+      if (viewName === "profile") {
+        catalogView.style.display = "none";
+        profileView.style.display = "block";
+        tabHome.classList.remove("active");
+        tabProfile.classList.add("active");
+        renderProfile();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        catalogView.style.display = "block";
+        profileView.style.display = "none";
+        tabProfile.classList.remove("active");
+        tabHome.classList.add("active");
+      }
+    }
+
+    function scrollToCatalog() {
+      switchView("catalog");
+      const el = document.getElementById("catalog");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ===================================================================== */
+    /* FILTERING, SEARCH & SORTING                                           */
+    /* ===================================================================== */
+    function selectCategory(category) {
+      state.category = category;
+
+      document.querySelectorAll(".pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pill === category);
+      });
+
+      document.querySelectorAll(".nav-link-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === category);
+      });
+
+      renderProducts();
+    }
+
+    function handleSearch(query) {
+      state.search = query.trim().toLowerCase();
+      const dInput = document.getElementById("desktopSearchInput");
+      const mInput = document.getElementById("mobile-search-input");
+      if (dInput && dInput.value !== query) dInput.value = query;
+      if (mInput && mInput.value !== query) mInput.value = query;
+      renderProducts();
+    }
+
+    function toggleMobileSearch(forceOpen = null) {
+      const bar = document.getElementById("mobile-search-bar");
+      const shouldOpen = forceOpen !== null ? forceOpen : !bar.classList.contains("open");
+      bar.classList.toggle("open", shouldOpen);
+      if (shouldOpen) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => document.getElementById("mobile-search-input")?.focus(), 140);
+      }
+    }
+
+    function handleSort(sortVal) {
+      state.sort = sortVal;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.category = "All";
+      state.search = "";
+      state.sort = "featured";
+      document.getElementById("desktopSearchInput").value = "";
+      document.getElementById("mobile-search-input").value = "";
+      document.getElementById("sortSelect").value = "featured";
+      selectCategory("All");
+    }
+
+    function getFilteredProducts() {
+      return PRODUCTS
+        .filter(p => {
+          const catMatch = state.category === "All" || p.category === state.category;
+          const searchMatch = !state.search ||
+            p.name.toLowerCase().includes(state.search) ||
+            p.description.toLowerCase().includes(state.search) ||
+            p.category.toLowerCase().includes(state.search);
+          return catMatch && searchMatch;
+        })
+        .sort((a, b) => {
+          if (state.sort === "price_asc") return a.price - b.price;
+          if (state.sort === "price_desc") return b.price - a.price;
+          return a.id - b.id;
+        });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const counter = document.getElementById("resultsCounter");
+      const list = getFilteredProducts();
+
+      counter.textContent = `Showing ${list.length} ${list.length === 1 ? "appliance" : "appliances"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">No matching appliances found</h3>
+            <p style="font-size: 14px; color: var(--slate-muted); margin-bottom: 18px;">
+              Try another keyword or reset your active category filter.
+            </p>
+            <button type="button" class="btn-primary" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${p.image_url}" alt="${p.name}" loading="lazy" onerror="this.style.background='#ECFDF5';" />
+            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="card-cat">${p.category}</span>
+                <span class="card-rating">${p.energy_rating}</span>
+              </div>
+              <h3 class="card-title">${p.name}</h3>
+              <p class="card-desc">${p.description}</p>
+            </div>
+            <div class="card-footer">
+              <div>
+                ${p.original_price ? `<span class="price-old tabular-nums">${peso(p.original_price)}</span>` : ""}
+                <span class="price-now tabular-nums">${peso(p.price)}</span>
+              </div>
+              <button type="button" class="btn-primary" onclick="addToCart(${p.id})">
+                + Add
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* ===================================================================== */
+    /* USER PROFILE MANAGEMENT                                               */
+    /* ===================================================================== */
+    function renderProfile() {
+      const p = state.profile;
+      const initial = (p.name || "A").trim().charAt(0).toUpperCase();
+
+      document.getElementById("headerAvatarInitial").textContent = initial;
+      document.getElementById("headerProfileName").textContent = p.name.split(" ")[0] || "Profile";
+      document.getElementById("profileAvatarLarge").textContent = initial;
+
+      document.getElementById("summaryName").textContent = p.name;
+      document.getElementById("summaryEmail").textContent = p.email;
+      document.getElementById("summaryPhone").textContent = p.phone;
+      document.getElementById("summaryCity").textContent = p.city;
+      document.getElementById("summaryAddress").textContent = p.address;
+
+      document.getElementById("profName").value = p.name;
+      document.getElementById("profEmail").value = p.email;
+      document.getElementById("profPhone").value = p.phone;
+      document.getElementById("profCity").value = p.city;
+      document.getElementById("profAddress").value = p.address;
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.profile = {
+        name: document.getElementById("profName").value.trim(),
+        email: document.getElementById("profEmail").value.trim(),
+        phone: document.getElementById("profPhone").value.trim(),
+        city: document.getElementById("profCity").value.trim(),
+        address: document.getElementById("profAddress").value.trim()
+      };
+      persistProfile();
+      renderProfile();
+      prefillCheckoutFromProfile();
+
+      const banner = document.getElementById("profileStatusBanner");
+      banner.classList.add("show");
+      showToast("Profile details saved");
+    }
+
+    function resetDemoProfile() {
+      state.profile = { ...DEFAULT_PROFILE };
+      persistProfile();
+      renderProfile();
+      prefillCheckoutFromProfile();
+      showToast("Profile reset to default");
+    }
+
+    function prefillCheckoutFromProfile() {
+      const nameInput = document.getElementById("cust-name");
+      const emailInput = document.getElementById("cust-email");
+      const addrInput = document.getElementById("cust-address");
+
+      if (nameInput && !nameInput.value) nameInput.value = state.profile.name;
+      if (emailInput && !emailInput.value) emailInput.value = state.profile.email;
+      if (addrInput && !addrInput.value) {
+        addrInput.value = `${state.profile.address}, ${state.profile.city}`;
+      }
+    }
+
+    /* ===================================================================== */
+    /* SHOPPING CART & EXPRESS CHECKOUT                                      */
+    /* ===================================================================== */
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      drawer.classList.toggle("open", open);
+      document.body.classList.toggle("no-scroll", open);
+      if (open) {
+        prefillCheckoutFromProfile();
+        renderCart();
+      }
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          sku: product.sku,
+          price: product.price,
+          image_url: product.image_url,
+          quantity: 1
+        });
+      }
+
+      renderCart();
+      showToast(`Added ${product.name}`);
+      toggleCart(true);
+    }
+
+    function updateQty(productId, newQty) {
+      const idx = state.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+
+      if (newQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].quantity = newQty;
+      }
+      renderCart();
+    }
+
+    function renderCart(orderRef = null) {
+      const box = document.getElementById("cart-items-box");
+      const footer = document.getElementById("cart-footer");
+      const countEl = document.getElementById("cart-count");
+      const bottomCountEl = document.getElementById("bottom-cart-count");
+      const drawerCountEl = document.getElementById("drawerItemCount");
+      const banner = document.getElementById("delivery-banner");
+      const bar = document.getElementById("deliveryProgressBar");
+
+      const totalQty = state.cart.reduce((sum, i) => sum + i.quantity, 0);
+      const subtotal = state.cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+
+      countEl.textContent = totalQty;
+      if (bottomCountEl) bottomCountEl.textContent = totalQty;
+      if (drawerCountEl) drawerCountEl.textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+
+      const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+      bar.style.width = `${pct}%`;
+
+      banner.textContent = remaining > 0
+        ? `Add ${peso(remaining)} more for Free White-Glove Delivery.`
+        : "✓ Unlocked Free White-Glove Delivery & Installation!";
+
+      if (orderRef) {
+        footer.style.display = "none";
+        box.innerHTML = `
+          <div style="background: var(--emerald-mint); border: 1px solid var(--emerald-border); padding: 24px; border-radius: 18px; text-align: center;">
+            <p style="color: var(--emerald-primary); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Order Confirmed</p>
+            <h4 style="color: var(--emerald-deep); font-size: 21px; font-weight: 800; margin: 6px 0;">Ref #${orderRef}</h4>
+            <p style="font-size: 13.5px; color: var(--slate-muted);">
+              Scheduled for delivery to <strong>${state.profile.city}</strong>. Thank you for choosing AGILA APPLIANCES.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.cart.length === 0) {
+        footer.style.display = "none";
+        box.innerHTML = `
+          <p style="text-align: center; color: var(--slate-muted); padding: 52px 12px; font-size: 14px;">
+            Your appliance cart is currently empty.
+          </p>
+        `;
+        return;
+      }
+
+      footer.style.display = "block";
+      document.getElementById("cart-subtotal").textContent = peso(subtotal);
+
+      box.innerHTML = state.cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image_url}" alt="${item.name}" onerror="this.style.background='#ECFDF5';" />
+          <div style="flex: 1; min-width: 0;">
+            <strong style="font-size: 14px; display: block; color: var(--slate-text);">${item.name}</strong>
+            <span style="font-size: 11.5px; color: var(--slate-muted);">${item.sku}</span>
+            <div class="tabular-nums" style="color: var(--emerald-primary); font-weight: 700; font-size: 14px; margin-top: 4px;">
+              ${peso(item.price * item.quantity)}
+            </div>
+            <div class="qty-row">
+              <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="updateQty(${item.id}, ${item.quantity - 1})">&minus;</button>
+              <span class="tabular-nums" style="font-size: 13.5px; font-weight: 700; min-width: 22px; text-align: center;">${item.quantity}</span>
+              <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="updateQty(${item.id}, ${item.quantity + 1})">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      const ref = "AGL-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      state.cart = [];
+      renderCart(ref);
+      showToast("Order placed successfully");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggleCart(false);
+        toggleMobileSearch(false);
+      }
+    });
+
+    /* ===================================================================== */
+    /* INITIALIZATION                                                        */
+    /* ===================================================================== */
+    renderProfile();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
